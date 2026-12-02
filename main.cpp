@@ -18,7 +18,8 @@
 
 using namespace std;
 
-// add function
+// ADD FUNCTION
+
 void addMedia(vector<Media*>& database) {
 
     int type;
@@ -177,6 +178,79 @@ void addMedia(vector<Media*>& database) {
     }
 }
 
+
+
+
+
+// SEARCH FUNCTION
+void search_media(const vector<Media*>& database) {
+
+    int search_choice;
+
+    cout << "\nHow do you want to search?" << endl;
+    cout << "1. Search by title" << endl;
+    cout << "2. Search by year" << endl;
+    cout << "Enter your option number: ";
+    cin >> search_choice;
+    cin.ignore();
+
+    bool found = false;
+
+    // search by title
+    if (search_choice == 1) {
+
+        string search_title;
+
+        cout << "Enter the title: ";
+        getline(cin, search_title);
+
+        for (Media* item : database) {
+
+            if (item->getTitle() == search_title) {
+                item->display();
+                cout << endl;
+                found = true;
+            }
+        }
+    }
+
+    // search by year
+    else if (search_choice == 2) {
+
+        int search_year;
+
+        cout << "Enter the year: ";
+        cin >> search_year;
+
+        if (cin.fail()) {
+            cout << "Invalid input! Please enter a number." << endl;
+            cin.clear();
+            cin.ignore(10000, '\n');
+            return;
+        }
+
+        for (Media* item : database) {
+
+            if (item->getYear() == search_year) {
+                item->display();
+                cout << endl;
+                found = true;
+            }
+        }
+    }
+
+    else {
+        cout << "Invalid search option!" << endl;
+        return;
+    }
+
+    if (found == false) {
+        cout << "No matching media found." << endl;
+    }
+}
+
+
+
 int main() {
 
     
@@ -185,7 +259,7 @@ int main() {
   //menu 
   int choice;
 
-  do { //do while loop
+  do { //do while nloop
 
       cout << "Please select one of the options below: " << endl;
         cout << "\nMedia Database" << endl;
@@ -193,6 +267,8 @@ int main() {
         cout << "2. Search Media" << endl;
         cout << "3. Delete Media" << endl;
         cout << "4. Quit" << endl;
+	cout << "Enter your choice: " <<endl;
+	cin >> choice;
 	
         if (cin.fail()) {
 	  cout << "Invalid input! Please enter a number." << endl;
@@ -206,8 +282,8 @@ int main() {
         }
 
         else if (choice == 2) {
-            cout << "Search Media selected." << endl;
-        }
+	  search_media(database);
+	}
 
         else if (choice == 3) {
             cout << "Delete Media selected." << endl;
