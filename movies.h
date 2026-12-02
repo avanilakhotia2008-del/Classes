@@ -5,7 +5,7 @@
 #define MOVIES_H
 
 
-#include "Media.h"
+#include "media.h"
 
 class Movies : public Media //declares class 
 {
