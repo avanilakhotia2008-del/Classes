@@ -2,7 +2,7 @@
 #ifndef VIDEOGAMES_H
 #define VIDEOGAMES_H
 
-#include "Media.h"
+#include "media.h"
 
 class VideoGames : public Media
 {
