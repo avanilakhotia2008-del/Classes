@@ -2,7 +2,7 @@
 #ifndef MUSIC_H
 #define MUSIC_H
 
-#include "Media.h"
+#include "media.h"
 
 class Music : public Media
 {
