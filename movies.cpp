@@ -1,6 +1,6 @@
 
 #include "movies.h" //includes movies.h 
-
+#include "media.h" 
 //constructor for movies class
 Movies::Movies(string t, int y, string d, int dur, int r)
   : Media(t, y) { //initializer list 
