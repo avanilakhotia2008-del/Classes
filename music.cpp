@@ -1,6 +1,6 @@
 
 #include "music.h" // includes music.h file
-
+#include "media.h"
 //creates constructor
 
 Music::Music(string t, int y, string a, int d, string p)
