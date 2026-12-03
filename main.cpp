@@ -1,11 +1,8 @@
 
-
-
 /*
   Avani Lakhotia
-
-  Classes and Inheritance Assignment
-  Media Database
+  Classes and Inheritance
+  This assignment is all about classes. I have created a database that includes multiple media sets where I user can include as many media sets as they would like, then either search or delete it. 
 */
 #include <iostream>
 #include <vector>
